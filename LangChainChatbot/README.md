@@ -42,7 +42,7 @@ LangChainChatbot
 └── .gitignore
 ```
 
-# Features
+## Features
 
 AI Chatbot using LangChain
 FastAPI REST API
@@ -53,22 +53,22 @@ Error Handling
 Swagger API Documentation
 Simple and Modular Project Structure
 
-# Installation
-# Step 1
+## Installation
+### Step 1
 Create a virtual environment
 python -m venv venv
 
-# Step 2
+### Step 2
 Activate the virtual environment
 
 Windows
 venv\Scripts\activate
 
-# Step 3
+### Step 3
 Install all required packages
 pip install -r requirements.txt
 
-# Step 4
+### Step 4
 Install Ollama from:
 
 https://ollama.com/download
@@ -78,13 +78,13 @@ ollama pull llama3
 Start Ollama
 ollama serve
 
-# Step 5
+### Step 5
 
 Run the FastAPI application
 
 uvicorn app.main:app --reload
 
-# API Documentation
+## API Documentation
 
 After running the project, open the following URL in your browser:
 
@@ -92,7 +92,7 @@ http://127.0.0.1:8000/docs
 
 You can test the chatbot API directly from the Swagger documentation.
 
-API Example
+**API Example**
 
 Request
 
@@ -108,6 +108,7 @@ Response
 
 Project Workflow
 
+```txt
 User
 ↓
 FastAPI
@@ -117,8 +118,9 @@ LangChain
 Ollama (Llama 3)
 ↓
 Response
+```
 
-#Future Improvements
+##Future Improvements
 
 Conversation Memory
 Retrieval-Augmented Generation (RAG)
@@ -126,6 +128,5 @@ PDF Chat
 User Authentication
 Database Support
 
-Author
-
-Udayraj Dethe
+**Author**
+**Udayraj Dethe**
