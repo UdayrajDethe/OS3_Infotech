@@ -23,7 +23,7 @@ The project is developed using a modular folder structure so that the code is cl
 
 ## Project Structure
 
-
+```txt
 LangChainChatbot
 │
 ├── app
@@ -40,7 +40,7 @@ LangChainChatbot
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-
+```
 
 # Features
 
