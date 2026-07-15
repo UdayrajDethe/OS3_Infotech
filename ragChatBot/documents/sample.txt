@@ -1,0 +1,1 @@
+The RAG Chatbot project demonstrates document question answering. The project submission deadline is 20 August. Students must upload a PDF or TXT document before asking questions. The chatbot uses document chunks and vector similarity to find relevant information.

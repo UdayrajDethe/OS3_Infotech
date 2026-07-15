@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+python-multipart
+langchain-core
+langchain-ollama
+langchain-chroma
+langchain-text-splitters
+chromadb
+pypdf

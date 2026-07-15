@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot</title>
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #2563eb;
+      --accent-2: #0f766e;
+      --border: #dbe4f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      padding: 24px;
+    }
+    .eyebrow {
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      margin: 0 0 8px;
+    }
+    h1, h2 { margin: 0 0 12px; }
+    .lede { margin: 0; color: var(--muted); line-height: 1.6; }
+    .chat-form { display: grid; gap: 12px; margin-bottom: 20px; }
+    label { font-weight: 700; color: var(--text); }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      min-height: 140px;
+      font: inherit;
+    }
+    button {
+      width: fit-content;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result-block h2 { font-size: 1rem; color: var(--muted); }
+    .output {
+      min-height: 220px;
+      white-space: pre-wrap;
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin: 0;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <p class="eyebrow">Beginner-friendly AI chatbot</p>
+      <h1>AI Chatbot</h1>
+      <p class="lede">Ask a question and get a simple, clear answer from the backend.</p>
+    </section>
+
+    <section class="card">
+      <form id="chat-form" class="chat-form">
+        <label for="message">Your message</label>
+        <textarea id="message" rows="5" placeholder="Type your question here..."></textarea>
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+
+      <div class="result-block">
+        <h2>Response</h2>
+        <pre id="chat-result" class="output">Your answer will appear here.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const chatForm = document.getElementById("chat-form");
+    const chatResult = document.getElementById("chat-result");
+    const messageInput = document.getElementById("message");
+    const sendButton = document.getElementById("send-btn");
+
+    chatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const message = messageInput.value.trim();
+      if (!message) {
+        chatResult.textContent = "Please type a message first.";
+        return;
+      }
+
+      sendButton.disabled = true;
+      chatResult.textContent = "Working...";
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, style: "simple" }),
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.detail || "Chat request failed");
+        }
+
+        chatResult.textContent = data.answer || "No answer returned.";
+      } catch (error) {
+        chatResult.textContent = `Error: ${error.message}`;
+      } finally {
+        sendButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
