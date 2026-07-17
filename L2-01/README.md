@@ -30,7 +30,7 @@ The project uses Ollama locally. `llama3:latest` generates the final answer and 
 ## Project Structure
 
 ```text
-ragChatBot/
+ragChatBot(L2-01)/
 │   main.py
 │   requirements.txt
 │   README.md
@@ -48,7 +48,7 @@ ragChatBot/
 Open PowerShell inside the project folder.
 
 ```powershell
-cd "D:\2024\Project\OS3 infotech\ragChatBot"
+cd ".\OS3 infotech\L2-01"
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -68,7 +68,7 @@ uvicorn main:app --reload
 ```
 
 Open `http://127.0.0.1:8000/docs` in the browser.
-
+  
 ## Retrieval Strategy
 
 When a file is uploaded, the application reads the text. A TXT file is read as one document. A PDF file is read page by page so the page number can be shown in the answer source.

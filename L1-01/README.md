@@ -24,7 +24,7 @@ The project is developed using a modular folder structure so that the code is cl
 ## Project Structure
 
 ```txt
-LangChainChatbot
+LangChainChatbot(L1-01)
 │
 ├── app
 │   ├── main.py
@@ -120,13 +120,15 @@ Ollama (Llama 3)
 Response
 ```
 
-##Future Improvements
+## Future Improvements
 
 Conversation Memory
 Retrieval-Augmented Generation (RAG)
 PDF Chat
 User Authentication
 Database Support
+
+We Implement this feature in next task L2-01
 
 **Author**
 **Udayraj Dethe**

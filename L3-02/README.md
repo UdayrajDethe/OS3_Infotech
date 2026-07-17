@@ -19,7 +19,7 @@ The backend reads the message, checks the local knowledge base, sends the prompt
 ## Project Structure
 
 ```text
-EndToEndAIApp/
+EndToEndAIApp(L3-02)/
 |-- app/
 |   |-- main.py
 |   |-- models.py
@@ -69,9 +69,9 @@ flowchart LR
 ### 1. Create and activate the virtual environment
 
 ```powershell
-cd "D:\2024\Project\OS3 infotech\EndToEndAIApp"
+cd ".\OS3 infotech\L3-02"
 py -3.13 -m venv venv
-venv\Scripts\activate
+.\venv\Scripts\activate
 python -m pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
 ```
